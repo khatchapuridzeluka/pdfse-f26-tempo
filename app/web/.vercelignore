@@ -1,0 +1,4 @@
+testvideos/
+.env
+.env.*
+!.env.example

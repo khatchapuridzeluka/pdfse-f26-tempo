@@ -1,7 +1,9 @@
 // Web version of app/mobile/.../MainActivity.kt: camera, overlay, status bar, alarm, snapshot.
 
 import { SafetyAnalyzer, MODEL_BYTES } from "./pipeline.js";
-import { PersonTracker, Status } from "./tracker.js";
+import { PersonTracker, Status, CONFIRM_MS } from "./tracker.js";
+import { CONFIG } from "./config.js";
+import { SITE_ID, capture, detectServer, createAlert, viewAlert, resolveAlert } from "./events.js";
 
 const ANALYSIS_LONG_SIDE = 640; // same as the Android app's 640x480 analysis stream
 const ALARM_EVERY_MS = 3000;
@@ -31,6 +33,12 @@ let lastAlarmAt = 0;
 let soundOn = true;
 let audio = null;
 let wakeLock = null;
+let fileVideoUrl = null; // a video picked with "Use a video instead"
+
+// One open alert at a time, like one open alert per camera on a real site.
+let currentAlert = null;
+let creatingAlert = false;
+let newAlertAllowedAt = 0;
 
 $("start").addEventListener("click", start);
 $("flip").addEventListener("click", flip);
@@ -40,6 +48,20 @@ $("sound").addEventListener("click", () => {
   $("sound").textContent = soundOn ? "Sound on" : "Sound off";
   $("sound").setAttribute("aria-pressed", String(soundOn));
 });
+$("videoFile").addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if (fileVideoUrl) URL.revokeObjectURL(fileVideoUrl);
+  fileVideoUrl = URL.createObjectURL(file);
+  start();
+});
+$("openAlert").addEventListener("click", openAlertView);
+$("closeAlert").addEventListener("click", () => $("alertView").close());
+$("resolveAlert").addEventListener("click", resolveCurrentAlert);
+
+// Step 1 of the journey: the owner opened his page. ?src=whatsapp|in_person tags where the link came from.
+capture("owner_opens_invite_link", { source: new URLSearchParams(location.search).get("src") || "other" });
+
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && running) keepScreenOn();
 });
@@ -50,11 +72,12 @@ function showMessage(text, isError = false) {
 }
 
 async function start() {
-  if (!testVideo && (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)) {
+  if (!videoSource() && (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)) {
     showMessage("The camera only works when this page is opened over https.", true);
     return;
   }
   $("start").disabled = true;
+  $("videoPick").classList.add("disabled");
   // Created inside the tap so iOS allows the alarm sound later.
   try {
     audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -67,10 +90,13 @@ async function start() {
     await openCamera(facing);
   } catch (e) {
     $("start").disabled = false;
+    $("videoPick").classList.remove("disabled");
     showMessage(
       e.name === "NotAllowedError"
         ? "Camera access was blocked. Allow the camera for this site in your browser settings, then reload."
-        : `Could not open the camera: ${e.message}`,
+        : videoSource()
+          ? `Could not play this video (${e.message}). Try an MP4 or WebM file.`
+          : `Could not open the camera: ${e.message}`,
       true,
     );
     return;
@@ -88,11 +114,14 @@ async function start() {
     } catch (e) {
       console.error(e);
       $("start").disabled = false;
+      $("videoPick").classList.remove("disabled");
       showMessage(`Could not load the AI models: ${e.message}`, true);
       return;
     }
   }
 
+  await detectServer();
+  $("flip").hidden = Boolean(videoSource());
   $("intro").hidden = true;
   $("status").hidden = false;
   $("controls").hidden = false;
@@ -103,10 +132,12 @@ async function start() {
 
 // Testing aid: ?video=<same-site file> plays that clip in place of the camera.
 const testVideo = new URLSearchParams(location.search).get("video");
+const videoSource = () => fileVideoUrl || testVideo;
 
 async function openCamera(mode) {
-  if (testVideo) {
-    video.src = testVideo;
+  if (videoSource()) {
+    video.srcObject = null;
+    video.src = videoSource();
     video.loop = true;
     await video.play();
     return;
@@ -242,6 +273,88 @@ function showStatus(people, elapsedMs) {
     navigator.vibrate?.(300);
     if (soundOn) beep();
   }
+  if (alarm) maybeOpenAlert(people.length);
+}
+
+/** A confirmed violation opens an alert, unless one is already open or we just resolved one. */
+async function maybeOpenAlert(peopleInView) {
+  if (currentAlert || creatingAlert || performance.now() < newAlertAllowedAt) return;
+  creatingAlert = true;
+  const snapshot = alertSnapshot();
+  try {
+    const alert = await createAlert({ peopleInView, secondsConfirmed: CONFIRM_MS / 1000 });
+    if (alert) {
+      alert.snapshot = snapshot; // stays on this device; never sent with an event
+      currentAlert = alert;
+      showAlertCard(alert);
+    }
+  } catch (e) {
+    console.error(e);
+    toast("Could not save the alert. Check the connection.");
+    newAlertAllowedAt = performance.now() + 5000;
+  } finally {
+    creatingAlert = false;
+  }
+}
+
+/** The current frame with its boxes, as a small JPEG for the alert card. */
+function alertSnapshot() {
+  const shot = document.createElement("canvas");
+  shot.width = frame.width;
+  shot.height = frame.height;
+  const ctx = shot.getContext("2d");
+  ctx.drawImage(frame, 0, 0);
+  drawPeople(ctx, lastPeople, 1, 0, 0, null, frame.width / 400);
+  return shot.toDataURL("image/jpeg", 0.8);
+}
+
+const timeOf = (ms) => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+function showAlertCard(alert) {
+  $("alertThumb").src = alert.snapshot;
+  $("alertMeta").textContent = `${SITE_ID} · ${timeOf(alert.createdAt)}`;
+  $("alertCard").hidden = false;
+}
+
+function openAlertView() {
+  const alert = currentAlert;
+  if (!alert) return;
+  if (!alert.viewed) {
+    alert.viewed = true;
+    viewAlert(alert);
+  }
+  $("alertPhoto").src = alert.snapshot;
+  $("alertDetails").textContent =
+    `${SITE_ID} · ${timeOf(alert.createdAt)} · ${alert.peopleInView} ${alert.peopleInView === 1 ? "person" : "people"} in view`;
+  $("resolveAlert").disabled = false;
+  $("alertView").showModal();
+}
+
+async function resolveCurrentAlert() {
+  const alert = currentAlert;
+  if (!alert) return;
+  $("resolveAlert").disabled = true;
+  try {
+    await resolveAlert(alert);
+  } catch (e) {
+    console.error(e);
+    $("resolveAlert").disabled = false;
+    toast("Could not mark it resolved. Try again.");
+    return;
+  }
+  currentAlert = null;
+  newAlertAllowedAt = performance.now() + CONFIG.NEW_ALERT_COOLDOWN_MS;
+  $("alertView").close();
+  $("alertCard").hidden = true;
+  toast(`Resolved at ${timeOf(Date.now())}`);
+}
+
+let toastTimer = null;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => ($("toast").hidden = true), 3000);
 }
 
 function beep() {

@@ -27,6 +27,28 @@
 
   <div id="banner" role="alert" hidden>⚠ NO HELMET DETECTED</div>
 
+  <aside id="alertCard" hidden>
+    <img id="alertThumb" alt="Snapshot of the violation">
+    <div class="alert-text">
+      <strong>No helmet</strong>
+      <span id="alertMeta"></span>
+    </div>
+    <button id="openAlert" class="primary">Open</button>
+  </aside>
+
+  <dialog id="alertView">
+    <img id="alertPhoto" alt="Snapshot of the worker without a helmet">
+    <h2>No helmet</h2>
+    <p id="alertDetails"></p>
+    <p class="small">Get it fixed on site, then tap Resolved.</p>
+    <div class="dialog-buttons">
+      <button id="closeAlert">Close</button>
+      <button id="resolveAlert" class="primary">Resolved</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+
   <footer id="controls" hidden>
     <button id="snapshot" class="primary">Save photo</button>
     <button id="sound" aria-pressed="true">Sound on</button>
@@ -44,6 +66,11 @@
       <li><span class="swatch hidden"></span>Head not in view: not judged</li>
     </ul>
     <button id="start" class="primary big">Start camera</button>
+    <label id="videoPick" class="button big">
+      Use a video instead
+      <input id="videoFile" type="file" accept="video/*" hidden>
+    </label>
+    <p class="small">No site nearby? Pick a construction video saved on this device.</p>
     <div id="progress" hidden><div id="bar"></div></div>
     <p id="message" class="small">First start downloads about 40&nbsp;MB of AI models. Everything runs on your phone: no video leaves the device.</p>
   </section>

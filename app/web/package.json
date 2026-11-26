@@ -1,0 +1,9 @@
+{
+  "name": "tempo-helmet-web",
+  "private": true,
+  "type": "module",
+  "description": "TEMPO helmet check in the browser, with alerts in Neon and events in PostHog (Vercel).",
+  "dependencies": {
+    "@neondatabase/serverless": "0.10.4"
+  }
+}

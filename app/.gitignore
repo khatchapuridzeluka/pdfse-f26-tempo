@@ -17,3 +17,7 @@ captures/
 
 # Local test clips for ?video= (not ours to publish)
 web/testvideos/
+
+# Vercel deploy of web/
+node_modules/
+.vercel/

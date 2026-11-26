@@ -45,3 +45,40 @@ The live site is this folder pushed to the `main` branch of `rubikg6/tempo-helme
 git subtree split --prefix app/web -b web-deploy
 git push https://github.com/rubikg6/tempo-helmet-web.git web-deploy:main --force
 ```
+
+## Gate build: alert, Resolved, PostHog, database
+
+For the Lab 7 gate, the demo is also the product: a confirmed "no helmet" opens an **alert card** with a snapshot; **Open** shows the alert, **Resolved** closes it. Events follow `03-build/analytics/event-schema.md`.
+
+| Journey step | What the owner sees | Event | Fired by (Vercel) | Fired by (any static host) |
+|---|---|---|---|---|
+| Opens the page | intro screen | `owner_opens_invite_link` (source from `?src=`) | browser | browser |
+| Violation confirmed (1.5 s) | alert card appears | `system_detects_violation`, `system_sends_alert` (channel `screen`) | server, after the row is inserted | browser |
+| Taps Open | full alert with snapshot | `owner_views_alert` (source `list`) | browser | browser |
+| Taps Resolved | "Resolved at HH:MM" | `owner_resolves_alert` ★ | server, after the row is updated | browser |
+
+- **No site nearby:** tap **Use a video instead** and pick a construction video saved on the phone (MP4 or WebM). Footage is never uploaded.
+- **Ids:** `?owner=o_…&site=site_…` in the URL. Our test record is `?owner=o_test&site=site_test` (filtered out in PostHog). Without them: `o_demo` / `site_demo`.
+- **One open alert per camera**, enforced by the database (`one_open_alert_per_camera` index). A retried or repeated create inserts nothing and fires nothing; resolving twice fires once.
+- **Snapshots stay on the device.** No photo, name or URL ever goes into an event or the database.
+
+### Deploy on Vercel (rungs 1 to 4)
+
+1. **PostHog:** create a project, copy the Project API key (`phc_…`) into `js/config.js` → `POSTHOG_KEY`, and set `POSTHOG_HOST` to your region.
+2. **Neon:** create a free Postgres database and copy its connection string.
+3. **Vercel:** New Project → import the team repo → **Root Directory `app/web`**, Framework "Other", no build command. Environment variables (names in `.env.example`): `DATABASE_URL`, `POSTHOG_KEY`, `POSTHOG_HOST`. Deploy.
+4. Open `https://<project>.vercel.app/api/health` → `{"ok":true}` means server mode. The table is created on the first call.
+5. On a phone on mobile data: open the production URL with `?owner=o_test&site=site_test`, **Use a video instead**, wait for the alert, Open, Resolved.
+
+### Reconcile (rung 4) and dashboard (rung 5)
+
+- PostHog: Trends, total count of `owner_resolves_alert` for the window.
+- Neon SQL editor: `select count(*) from alerts where status = 'resolved' and resolved_at >= '[start]' and resolved_at < '[end]';`
+- Dashboard: Trends on `owner_resolves_alert`; Funnel `system_sends_alert` → `owner_views_alert` → `owner_resolves_alert`; Retention on `owner_resolves_alert`. Internal filter: `site_id` is not `site_test`, Host does not contain `localhost`. Share → public link → README.
+
+### Tested (26 Nov, desktop Chrome, local mode)
+
+- Public-domain interview clip (Wikimedia Commons): alert card after the violation was confirmed, Open, Resolved; all five events fired in order with the schema's properties.
+- `api/` against an in-memory Postgres: 13 checks pass, including the retry guard, one open alert per camera, resolve-twice, and PostHog 1 = database 1.
+- **Limits found:** on a wide building-site shot (workers far from the camera) the detector found **0 or 1 of the 4 to 5 workers**: a person must be at least 10% of the frame height. On a close-up of a bare head, the label flipped to "HELMET" after a few seconds. Use clips with workers at medium distance, and count false alarms before trusting the numbers.
+- Not tested: the Vercel/Neon deploy itself (needs the team's accounts), and phones.
