@@ -2,6 +2,7 @@
 // Files starting with "_" are not turned into endpoints by Vercel.
 
 import { neon } from "@neondatabase/serverless";
+import { CONFIG } from "../js/config.js";
 
 export const sql = process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
 
@@ -32,9 +33,10 @@ export function ensureTable() {
 
 /** Sends one event to PostHog from the server, after the database write it describes. */
 export async function capture(event, ownerId, properties, host) {
-  const key = process.env.POSTHOG_KEY;
+  // The project key is public (the browser sends it too), so js/config.js is the fallback.
+  const key = process.env.POSTHOG_KEY || CONFIG.POSTHOG_KEY;
   if (!key) return;
-  const apiHost = process.env.POSTHOG_HOST || "https://us.i.posthog.com";
+  const apiHost = process.env.POSTHOG_HOST || CONFIG.POSTHOG_HOST;
   try {
     await fetch(`${apiHost}/i/v0/e/`, {
       method: "POST",
