@@ -23,11 +23,11 @@ The Sprint 1 stories were written on 22 Nov, after we switched to the camera (MV
 
 | Rung | Reached? | Evidence: a link or a number | If not: owner, and by when |
 |---|---|---|---|
-| 1 Production URL loads on a phone | Partly | https://web-inky-five-8pqepadzuq.vercel.app loads publicly (checked 27 Nov from a laptop) | Phone on mobile data: LK or GG, at the next walk |
-| 2 Journey completes there | No | The journey works on public construction footage ("Use a video instead"), tested locally on 26 Nov | LK or GG walks it on a phone: video → alert → Open → Resolved |
-| 3 North star event in Activity, from production | Yes | `owner_resolves_alert` in PostHog Activity on 27 Nov, sent by the live server (test record `site_test`) | |
-| 4 Counts reconcile | No | Test alert so far: PostHog 1 = database 1 | TT, in the window of the phone walk (`event-schema.md`, Gate reconcile) |
-| 5 Dashboard, linked in README | Partly | "TEMPO gate: helmet alerts" with Trends, Funnel, Retention and the internal filter | TT: turn on the public link and put it in the README |
+| 1 Production URL loads on a phone | Yes | https://web-inky-five-8pqepadzuq.vercel.app loaded on GG's phone on mobile data (5G, Wi-Fi off), 30 Nov 23:24 | |
+| 2 Journey completes there | Yes | GG on his phone, 30 Nov: phone camera on a construction clip → alert at 23:24:15 → Open 23:24:21 → Resolved 23:24:26 (`?site=site_gg_walk`); reviewed and merged in PR #43 | |
+| 3 North star event in Activity, from production | Yes | `owner_resolves_alert` from the live server on 27 Nov (`site_test`) and on 30 Nov from GG's walk (`site_gg_walk`) | |
+| 4 Counts reconcile | Yes | PostHog 1 = database 1 for `owner_resolves_alert` outside `site_test` (same alert, `a_mx3npmpta0bk`); `03-build/analytics/event-schema.md`, Gate reconcile | |
+| 5 Dashboard, linked in README | Yes | "TEMPO gate: helmet alerts" (Trends, Funnel, Retention, internal filter on), public link in the README's Analytics dashboard row, 30 Nov | |
 
 **Gate change (27 Nov):** the gate demo runs on public construction videos instead of the C220's live stream, as our lecturer allowed; the C220 stays for the field week (see the DECISIONS.md line).
 
@@ -85,6 +85,8 @@ Written in the lab, before the week starts. Never edited afterwards; Lab 8 reads
 **We are wrong if:** Owner-1 opens fewer than half of his alerts (`owner_views_alert` below half of `system_sends_alert` for his site).
 
 **Mid-week look:** TT opens the dashboard on Sun, after Owner-1's first day with the camera, and writes one line here: what the counts are and one thing we change because of them, or nothing.
+
+**Mid-week look (not done on Sun; written 30 Nov by GG):** outside `site_test`, PostHog has 1 alert on `site_demo` (27 Nov, still open, never viewed) and our own phone walk on `site_gg_walk` (1 sent, 1 viewed, 1 resolved). No events come from Owner-1's site: the camera was not installed there. What we change: the field-week numbers are read in `03-build/analytics/break-readout.md`, not against this prediction alone.
 
 ## The DECISIONS.md line
 
