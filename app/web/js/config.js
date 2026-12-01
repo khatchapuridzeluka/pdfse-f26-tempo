@@ -6,9 +6,10 @@ export const CONFIG = {
   POSTHOG_KEY: "phc_w6vTyrKR3jjgNEHc4pdvFMB5MLMhPR7EwySxGZn3sDmK",
   // "https://us.i.posthog.com" for a US project, "https://eu.i.posthog.com" for an EU project.
   POSTHOG_HOST: "https://us.i.posthog.com",
-  // Defaults when the URL has no ?owner= / ?site=. Our own test record is o_test / site_test.
-  DEFAULT_OWNER_ID: "o_demo",
-  DEFAULT_SITE_ID: "site_demo",
+  // When the URL has no ?owner= / ?site=, each phone gets its own random code with these prefixes
+  // (made once, kept in the browser). Our own test record is ?owner=o_test&site=site_test.
+  DEVICE_OWNER_PREFIX: "o_",
+  DEVICE_SITE_PREFIX: "site_",
   CAMERA_ID: "cam_1",
   // After "Resolved", wait this long before the same video can raise a new alert.
   NEW_ALERT_COOLDOWN_MS: 20000,

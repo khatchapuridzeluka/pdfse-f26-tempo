@@ -10,8 +10,29 @@
 import { CONFIG } from "./config.js";
 
 const params = new URLSearchParams(location.search);
-export const OWNER_ID = params.get("owner") || CONFIG.DEFAULT_OWNER_ID;
-export const SITE_ID = params.get("site") || CONFIG.DEFAULT_SITE_ID;
+
+/**
+ * A random code for this phone, made on the first visit and kept in its browser storage, so each
+ * visitor gets their own owner and site. With one shared default, an alert nobody resolved blocked
+ * every new visitor (one open alert per site and camera). The code is random: it says nothing
+ * about the person. If storage is blocked (private mode), the code lasts for this visit only.
+ */
+function deviceCode(key, prefix) {
+  const fresh = () => prefix + Math.random().toString(36).slice(2, 12);
+  try {
+    let code = localStorage.getItem(key);
+    if (!code) {
+      code = fresh();
+      localStorage.setItem(key, code);
+    }
+    return code;
+  } catch {
+    return fresh();
+  }
+}
+
+export const OWNER_ID = params.get("owner") || deviceCode("tempo_owner_id", CONFIG.DEVICE_OWNER_PREFIX);
+export const SITE_ID = params.get("site") || deviceCode("tempo_site_id", CONFIG.DEVICE_SITE_PREFIX);
 
 let serverMode = false;
 
