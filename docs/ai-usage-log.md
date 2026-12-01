@@ -12,3 +12,5 @@ Wk7 · GG · Claude Opus 5.5 · built the Android helmet-detection demo in app/ 
 Wk7 · TT · Claude Opus 5.5 · checked out what we where missing from labs and generated list of issues to be resolved · Compared list against github repo by myself
 
 Wk7 · TT · Claude Opus 5.5 · built the gate version of GG's helmet demo (video picker, alert with Open and Resolved, PostHog events, Neon alerts API), deployed it to Vercel, set up the PostHog filters and dashboard.  · I chose what to keep, signed in and added the database secret myself, and checked the live site and PostHog
+
+Wk8 · TT · Claude Opus 5.5 · helped me draft the field-week readout (break-readout.md) from our PostHog and database counts, the Authority section and judge check in the eval set, the Lab 9 versions of the privacy notice and SLO sheet, the system_alert_failed schema row, and the fix that gives each phone its own owner and site code; it also widened the PostHog internal filter and turned on IP discard · I looked at and checked every file and count, decided what to keep, and left the TEAM lines for the team to fill in
