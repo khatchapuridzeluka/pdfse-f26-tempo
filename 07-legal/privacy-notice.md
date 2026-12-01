@@ -1,63 +1,44 @@
-# TEMPO privacy notice
+# Privacy notice
 
-TEMPO is a student project at Kutaisi International University (team: Luka Khachapuridze, Tekla Tsitelishvili, Giorgi Gagua). This page says what the live app at https://web-inky-five-8pqepadzuq.vercel.app keeps about you, why, where, and who can see it. It describes the app as it runs today, not the product we plan to build.
+TEMPO is a student project at Kutaisi International University (team: Luka Khachapuridze, Tekla Tsitelishvili, Giorgi Gagua). This page says what the live app at https://web-inky-five-8pqepadzuq.vercel.app keeps about you, why, where, who can see it, and for how long. It describes the app as it runs today, not the product we plan to build. Written with `app/web/api/_lib.js` (the `alerts` table), `app/web/js/events.js`, `app/web/api/alerts.js` and `03-build/analytics/event-schema.md` open.
 
-## What never leaves your phone
+**Never leaves your phone:** the camera video or the video file you pick (the helmet detector runs inside your browser; no frame is uploaded), the snapshot on the alert card ("Save photo" saves it to your own phone only), and any name, phone number or face (the app never asks for them and has nowhere to store them).
 
-- **The camera video, or the video file you pick.** The helmet detector runs inside your browser. No frame is uploaded.
-- **The snapshot on the alert card.** It is made on your phone and stays there. "Save photo" saves it to your own phone only.
-- **Names, phone numbers, faces.** The app never asks for them and has nowhere to store them.
+## What we hold
 
-## What we keep
+| What we hold | Why | Where it lives | Who can see it | How long |
+|---|---|---|---|---|
+| Owner code `owner_id` (column, and a property on every event); e.g. `o_96328jr3n2`: random, made by your browser on your first visit unless the link has `?owner=` | To keep your alerts apart from other owners' and to count resolved alerts per owner per week | Your browser's storage (`tempo_owner_id`); Neon `alerts` table; PostHog | You (your own phone); our team of three (Neon, PostHog) | Your browser: until you clear site data. Neon and PostHog: until the course ends, or earlier on request (below) |
+| Site code `site_id` (column, and a property on every event); random like the owner code (`tempo_site_id`), unless the link has `?site=` | One open alert per site and camera, so the same violation is not alerted twice | Your browser's storage; Neon; PostHog | Same as above | Same as above |
+| `camera_id` (always `cam_1` today) | Which camera raised the alert | Neon; PostHog | Our team | Until the course ends |
+| Alert code `id` / `alert_id`, e.g. `a_mx3npmpta0bk` | To open and resolve one exact alert | Neon; PostHog | Our team | Until the course ends |
+| `violation_type` (always `no_helmet`), `people_in_view` (how many people the camera saw), `seconds_confirmed` (1.5) | To show what was seen, and to test the detector against what really happened | Neon; PostHog | Our team | Until the course ends |
+| `status` (`open` or `resolved`), `created_at`, `resolved_at`; event properties `minutes_since_alert`, `seconds_since_detect` | To know whether the alert got fixed and how fast: our north star is resolved alerts per owner per week | Neon; PostHog | Our team; anyone with the public dashboard link sees weekly **counts** only, never codes | Until the course ends |
+| Event properties `channel` (`screen`), `delivered`, `source` (`list`), `fired_by` (`browser` or `server`) | To check that each alert reached the screen, for our reliability promise (`03-build/reliability/slo-sheet.md`) | PostHog | Our team | Until the course ends |
+| Page address `$host`, `$current_url` (no query string, so no codes in it) and the time of each event | To keep our own test pages out of the counts | PostHog | Our team | Until the course ends |
+| Country and city, looked up by PostHog from the IP address of each event (added by PostHog, not by our code) | Not needed by us; PostHog adds it by default | PostHog | Our team | Until the course ends. The IP address itself is no longer stored since 1 Dec ("Discard client IP data" is on); events from before 1 Dec keep their IP until we delete the project |
+| Request logs: time, address requested, IP address | Not used by us; Vercel keeps them to run the site | Vercel (our host) | Vercel; our team can open them but does not export them | Vercel's own short retention |
+| The request for the AI runtime (your IP address, like any web request) | Your browser downloads the detector's runtime from a public CDN | cdn.jsdelivr.net | That CDN; we get nothing from it | The CDN's own policy |
 
-### 1. One row per alert, in our database (Neon, Postgres, AWS US East 2, Ohio)
+**What our AI feature sends out of our product:** nothing. The helmet detector (`app/web/models/efficientdet_lite0.tflite`, `gear_guard_net.onnx`) runs inside the browser. No frame, snapshot or text goes to any model provider; only the counts in the table above reach our database and PostHog.
 
-Table `alerts`, exactly these columns:
+**How to ask us to delete your data:** write to the team member who sent you the link, in the same chat (WhatsApp, Facebook or phone) where you got it, and tell them your owner code (it is in the link, or we can find it with you). We delete every row and every event with that code within 7 days and reply when it is done. The owners we work with are known to us by a code name (Owner-1, Director-4); their real names and phone numbers stay in our team chat and are never put into the app, the database or the analytics.
 
-| Column | What it is |
-|---|---|
-| `id` | our random alert code, like `a_mx3npmpta0bk` |
-| `owner_id` | your owner code from the link (`?owner=`), like `o_demo`; not your name |
-| `site_id` | the site code from the link (`?site=`), like `site_demo` |
-| `camera_id` | which camera, like `cam_1` |
-| `violation_type` | always `no_helmet` today |
-| `people_in_view` | how many people the camera saw at that moment |
-| `seconds_confirmed` | how long the violation was seen before the alert (1.5) |
-| `status` | `open` or `resolved` |
-| `created_at`, `resolved_at` | when the alert opened and when you tapped Resolved |
+## The consent line
 
-**Why:** to show you the alert, to know it was fixed, and to check that our analytics count matches this table.
+The exact sentence on our page, and where it appears: "By tapping Start camera or Use a video instead, you agree that TEMPO records alert events (your owner and site codes, alert times and counts, and the country and city your connection comes from) to see whether alerts get fixed. No video, photo or name leaves your phone." with a link "Privacy notice" to this file, on the start screen of https://web-inky-five-8pqepadzuq.vercel.app, under the **Start camera** and **Use a video instead** buttons. Source: `app/web/index.html` (`<p id="consent">`).
 
-### 2. Usage events, in our analytics (PostHog, US cloud)
+Before you tap either button, two things already happen: the page fires one `owner_opens_invite_link` event, and your browser makes your owner and site codes and keeps them in its storage.
 
-Events: `owner_opens_invite_link`, `system_detects_violation`, `system_sends_alert`, `owner_views_alert`, `owner_resolves_alert`.
+## What we checked
 
-Properties sent with them: `owner_id`, `site_id`, `camera_id`, `alert_id`, `violation_type`, `people_in_view`, `seconds_confirmed`, `channel`, `delivered`, `seconds_since_detect`, `minutes_since_alert`, `source`, `fired_by`, the page address (`$host`, `$current_url`) and the time.
+Six questions, asked of our two busiest flows: **(1) detect → alert**: the detector confirms NO HELMET and the browser calls `POST /api/alerts` with `action: "create"`, the server inserts the row and fires `system_detects_violation` and `system_sends_alert`; **(2) open → resolve**: the owner opens the alert card (`owner_views_alert`, from the browser) and taps Resolved, `POST /api/alerts` with `action: "resolve"`, and the server updates the row and fires `owner_resolves_alert`.
 
-**Added by PostHog itself, not by our code:** the IP address the event came from (your phone's, or our server's in the US), and a country and city looked up from it. We checked this on 30 Nov: our own walk was stored with a Tbilisi IP. We are turning on PostHog's "Discard client IP data" setting (TT, the project admin). After that no IP address is kept, though PostHog may still keep the country and city it looks up before dropping the IP. Events sent before the switch keep their IP until we delete the project.
-
-**Why:** to count how many alerts get opened and resolved each week. That count is how we judge whether TEMPO is useful.
-
-### 3. Hosting logs (Vercel)
-
-Vercel, which serves the app, logs each request (time, address requested, IP address) for its own short retention. We do not export or keep these logs.
-
-### 4. Files your browser downloads from a public CDN
-
-On first start your browser downloads the AI runtime from cdn.jsdelivr.net. That service sees the request the same way any website does. We get nothing from it.
-
-## Who sees it
-
-- **Our team of three** can open the database and the analytics project.
-- **Anyone with our public dashboard link** (it is in our project README, and our lecturer uses it to grade us) sees counts only: alerts sent, opened, resolved per week. No codes and no IP addresses.
-- **Nobody else.** We do not sell or share data. Our own test data uses `site_test` and is filtered out of the counts.
-
-The owners we work with are known to us by a code name (Owner-1, Director-4). Their real names and phone numbers stay in our team chat and are never put into the app, the database or the analytics.
-
-## How long
-
-Until the course project ends. Then we delete the Neon project and the PostHog project. If you want your alerts deleted earlier, tell the team member who sent you the link; we delete every row and event with your owner code.
-
-## Consent
-
-The line under the Start button on the app says what is recorded. You agree to it by tapping **Start camera** or **Use a video instead**. If you do not agree, close the page: nothing is recorded until you tap one of them, except the one `owner_opens_invite_link` event when the page loads.
+| Question | What could happen | Why it is possible today | What we did, or "known gap" |
+|---|---|---|---|
+| Who could pretend to be someone else? | Anyone could act as another owner: open the app with `?owner=` and `?site=` set to that owner's codes, or call `/api/alerts` directly with them (flows 1 and 2) | There is no login: the owner code in the link is the only key | Codes are random; the owner code is never shown on screen (the site code is, on the alert card), and nothing in the app lists them; ids are checked against `^[A-Za-z0-9_-]{1,64}$`. **Known gap:** no login; it comes with the Telegram link, which ties an owner code to one chat |
+| What could be changed that should not be? | Someone who knows an alert code and its owner code could mark it Resolved without the violation being fixed (flow 2); someone could create a fake alert for a site (flow 1) | `/api/alerts` accepts any request that carries matching codes | Resolve only changes an alert that is `open` and belongs to that owner code, and only once; a second create on the same site and camera inserts nothing (unique index `one_open_alert_per_camera`). **Known gap:** a fake open alert on a site blocks real alerts there until it is resolved |
+| What could someone do and then deny? | An owner taps Resolved and later says "I never resolved it"; or a teammate's click is counted as an owner's | Resolving is tied to an owner code, not to a person | We store `resolved_at` and the server fires `owner_resolves_alert` only after the database update returns a row, so PostHog and the database agree on what happened and when (checked 30 Nov: PostHog 1 = database 1). **Known gap:** we cannot prove which person held the phone |
+| What could the wrong person see? | Someone sees another site's alerts or the snapshot | The public dashboard link is in our README | The API has no endpoint that lists or returns alerts; it only answers created or resolved. The dashboard shows weekly counts, never codes. The snapshot never leaves the phone. Neon and PostHog are open only to our team accounts. IP addresses stopped being stored on 1 Dec |
+| What could be made unavailable? | Someone floods `/api/alerts` with creates, or holds a site's one open alert so it never gets a new one (flow 1) | The endpoint is public; Neon and Vercel are on free plans with usage limits | One open alert per site and camera limits what one site can store. Since 1 Dec each phone gets its own site code, so one visitor's open alert no longer blocks others (before that, everyone shared `site_demo`, and one open alert from 27 Nov blocked every new visitor). **Known gap:** no rate limit on the endpoint |
+| Who could do more than they are meant to? | Anyone could send fake events, including a fake `owner_resolves_alert`, straight to our PostHog project | The PostHog project key is public by design: browsers need it to send events | Our north star is counted twice: PostHog and the `alerts` table must match (`03-build/analytics/event-schema.md`, Gate reconcile), so a fake event shows up as PostHog > database. The database URL is only in Vercel's environment variables, never in the repo. **Known gap:** we only see fakes when we reconcile, not when they arrive |
