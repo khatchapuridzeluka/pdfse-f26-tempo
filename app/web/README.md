@@ -58,7 +58,7 @@ For the Lab 7 gate, the demo is also the product: a confirmed "no helmet" opens 
 | Taps Resolved | "Resolved at HH:MM" | `owner_resolves_alert` ★ | server, after the row is updated | browser |
 
 - **No site nearby:** tap **Use a video instead** and pick a construction video saved on the phone (MP4 or WebM). Footage is never uploaded.
-- **Ids:** `?owner=o_…&site=site_…` in the URL. Our test record is `?owner=o_test&site=site_test` (filtered out in PostHog). Without them: `o_demo` / `site_demo`.
+- **Ids:** `?owner=o_…&site=site_…` in the URL. Our test record is `?owner=o_test&site=site_test` (filtered out in PostHog). Without them, each phone gets its own random codes (`o_…` / `site_…`), made on the first visit and kept in the browser, so an alert one visitor leaves open never blocks another. (Until 1 Dec everyone shared `o_demo` / `site_demo`; one alert from 27 Nov is still open there.)
 - **One open alert per camera**, enforced by the database (`one_open_alert_per_camera` index). A retried or repeated create inserts nothing and fires nothing; resolving twice fires once.
 - **Snapshots stay on the device.** No photo, name or URL ever goes into an event or the database.
 
