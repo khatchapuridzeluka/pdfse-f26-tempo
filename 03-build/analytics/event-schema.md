@@ -16,6 +16,7 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Activation (setup) | `owner_connects_telegram` | owner (server, when the bot receives /start with the owner's token) | owner_id, site_id | LK | no: the Telegram bot is not built (slip rule) |
 | Journey step 2 | `system_detects_violation` | system (server, after the alert row is inserted) | owner_id, site_id, camera_id, alert_id, violation_type (no_helmet), people_in_view, seconds_confirmed | GG | yes, 27 Nov (server, production, test record) |
 | Journey step 3 | `system_sends_alert` | system (server, after the Telegram call returns) | owner_id, site_id, alert_id, channel (telegram, screen), delivered (true, false), seconds_since_detect | LK | yes, 27 Nov, `channel` = `screen` only (server, production, test record) |
+| Reliability (SLO miss) | `system_alert_failed` | system (browser, when saving the alert fails and the app shows "Could not save the alert") | owner_id, site_id, camera_id, reason (network, server) | GG | no: not built yet; counts as a miss in `03-build/reliability/slo-sheet.md`; GG, before the Telegram story ships |
 | Activation (precursor) | `owner_views_alert` | owner (browser, once on load of the alert page) | owner_id, site_id, alert_id, minutes_since_alert, source (telegram, list) | TT | yes, 30 Nov (browser, production, GG's phone walk on `site_gg_walk`) |
 | Activation (north star) ★ | `owner_resolves_alert` | owner (server, after the update returns a row) | owner_id, site_id, alert_id, minutes_since_alert | TT | yes, 27 Nov (server, production, test record) |
 | Retention | `owner_resolves_alert` again in a later week | Retention insight on the north star event, no new event | | TT | |
@@ -55,6 +56,6 @@ Before we believe the dashboard, we count the north star event a second way.
 
 **Silent failure we predicted:** double fire of `system_detects_violation` · **Did it happen?** no: PostHog has 3 `system_detects_violation` events (one each on `site_test`, `site_demo`, `site_gg_walk`) and the `alerts` table has 3 rows, one per site · **Guard built in:** the database allows one open alert per camera, so a retried or repeated create inserts nothing and fires nothing (checked on 27 Nov)
 
-**Internal filter set in PostHog:** `site_id is not site_test` and `Host does not contain localhost` · **our test record is:** owner `o_test`, site `site_test`
+**Internal filter set in PostHog:** `site_id is not site_test` and `Host does not contain localhost` · **widened on 1 Dec** to `site_id` is not `site_test`, `site_gg_walk` or `site_demo` (our own walks and tests), and Host does not contain `localhost` or `127.0.0.1`; every team walk from now on uses `?owner=o_test&site=site_test` · **our test record is:** owner `o_test`, site `site_test`
 
 **Checked by:** GG, 30 Nov · **events still not Live, with owner and by when:** `owner_connects_telegram` (LK, needs the Telegram bot)
