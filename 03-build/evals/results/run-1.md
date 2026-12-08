@@ -40,7 +40,9 @@ Speeds are what the app showed under the video. Times are seconds from the start
 | Right verdict per person | code | 14 / 23 (01 has no counts log) | 02, 03, 04, 07, 11, 14, 19, 20, 24 |
 | One alert per violation | code | 18 / 24 | 02, 03, 04, 07, 19, 20 |
 | Snapshot shows the right person | human | 4 / 8 cases with a card on screen | 06, 07, 19, 20 |
-| Owner could act on this snapshot | judge | _ / 10 (cases 02, 03, 06, 07, 08, 11, 13, 14, 17, 20) | _ |
+| Owner could act on this snapshot | judge | 5 / 10 (cases 02, 03, 06, 07, 08, 11, 13, 14, 17, 20; GG and LK by hand gave the same 5) | 02, 03, 06, 07, 20 |
+
+Case 06 failed the judge check for a reason the code checks miss: the alert came while the man's head was out of the frame, so the photo shows only his shirt. GG and LK flagged it while grading.
 
 Nine cases pass both code checks while the screen says "People: 0" or leaves most people "checking" (05, 09, 10, 15, 16, 18, 21, 22, 23). That is the right answer for 05, 10, 21 and 22, but for 09 and 23 the facts ask us to say that people were seen and not checked, and no check here catches it. Run 2 needs a check for that.
 
