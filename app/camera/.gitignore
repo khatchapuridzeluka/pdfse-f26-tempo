@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Captured images contain people - never commit them
+captures/
+snapshot_*.png
+*.jpg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ultralytics run outputs
+runs/
