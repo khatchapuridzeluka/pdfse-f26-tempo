@@ -75,7 +75,7 @@ The two code checks read the counts line the app shows under the video (`People 
 
 ## Judge rubric
 
-**Graded by hand first by:** GG and LK, each alone, on the same 10 snapshots from run 1 (cases 02, 03, 06, 07, 08, 11, 13, 14, 17, 20, shown as A to J in random order). **We agreed on:** _ of 10.
+**Graded by hand first by:** GG and LK, each alone, on the same 10 snapshots from run 1 (cases 02, 03, 06, 07, 08, 11, 13, 14, 17, 20, shown as A to J in random order). **We agreed on:** 10 of 10. PASS: B, D, F, G, I (cases 14, 11, 17, 08, 13). FAIL: A (07, red box on a worker with a hard hat), C (06, alert while the head is out of the frame), E (20, cyclists with helmets), H (02, two heads without helmets and no alert), J (03, cloth hat and no alert).
 
 PASS only if all are true:
 - If a head in the photo has no helmet on it, there is a red NO HELMET box or an alert card; if every head has a helmet on, there is no red box and no alert card. A helmet of any kind on the head counts; a cap, sun hat, knitted hat or basket does not.
@@ -84,7 +84,7 @@ PASS only if all are true:
 
 Otherwise FAIL, and name the box or the person that broke the rule.
 
-**Judge against human, same ten outputs:** agreed on _ of 10 (judge model: _).
+**Judge against human, same ten outputs:** agreed on 10 of 10 (judge model: Claude Opus 5.5, given the ten snapshots and this rubric). Caveat: the judge ran in the same chat that ran the clips, so it had already seen the cases. Run 2 gives it the snapshots in a fresh chat.
 
 ## The DECISIONS.md line
 
