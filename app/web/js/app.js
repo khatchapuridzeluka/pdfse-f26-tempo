@@ -287,6 +287,9 @@ async function maybeOpenAlert(peopleInView) {
       alert.snapshot = snapshot; // stays on this device; never sent with an event
       currentAlert = alert;
       showAlertCard(alert);
+    } else {
+      // Refused and nothing to show: wait a little instead of asking again on every frame.
+      newAlertAllowedAt = performance.now() + 5000;
     }
   } catch (e) {
     console.error(e);
