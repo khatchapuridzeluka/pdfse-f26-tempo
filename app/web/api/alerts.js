@@ -3,7 +3,8 @@
 //     Inserts an open alert, then fires system_detects_violation and system_sends_alert.
 //     If the camera already has an open alert (or this alert_id was already saved, e.g. a retry),
 //     nothing is inserted and no event fires: this is the guard against the double fire
-//     predicted in 03-build/analytics/event-schema.md.
+//     predicted in 03-build/analytics/event-schema.md. The reply then carries that open alert
+//     (open_alert), so a phone that was reloaded can show it again and the owner can resolve it.
 //   { action: "resolve", owner_id, alert_id }
 //     Marks the alert resolved, then fires owner_resolves_alert. Tapping twice changes nothing.
 
@@ -32,7 +33,16 @@ export default async function handler(req, res) {
       values (${alertId}, ${ownerId}, ${siteId}, ${cameraId}, 'no_helmet', ${people}, ${seconds})
       on conflict do nothing
       returning created_at`;
-    if (rows.length === 0) return res.status(200).json({ created: false });
+    if (rows.length === 0) {
+      // Without this the open alert is lost after a reload: the screen keeps showing
+      // NO HELMET DETECTED, but no card ever comes back and nothing can be resolved (eval run 1).
+      const open = await sql`
+        select id, created_at, people_in_view from alerts
+        where owner_id = ${ownerId} and site_id = ${siteId} and camera_id = ${cameraId} and status = 'open'
+        order by created_at desc
+        limit 1`;
+      return res.status(200).json({ created: false, open_alert: open[0] || null });
+    }
 
     await capture("system_detects_violation", ownerId, {
       site_id: siteId,
