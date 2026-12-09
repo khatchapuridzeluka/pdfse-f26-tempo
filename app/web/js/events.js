@@ -107,7 +107,15 @@ export async function createAlert({ peopleInView, secondsConfirmed }) {
     });
     if (!r.ok) throw new Error(`api/alerts create: ${r.status}`);
     const data = await r.json();
-    if (!data.created) return null; // the camera already has an open alert
+    if (!data.created) {
+      // The camera already has an open alert, e.g. the page was reloaded before it was resolved.
+      // Show that one again instead of a new one, so the owner can still open and resolve it.
+      if (!data.open_alert) return null;
+      alert.id = data.open_alert.id;
+      alert.createdAt = Date.parse(data.open_alert.created_at) || alert.createdAt;
+      if (Number.isInteger(data.open_alert.people_in_view)) alert.peopleInView = data.open_alert.people_in_view;
+      return alert;
+    }
     alert.createdAt = Date.parse(data.created_at) || alert.createdAt;
     return alert;
   }
