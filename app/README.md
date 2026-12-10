@@ -1,6 +1,8 @@
 # TEMPO Safety: helmet detection demo (Android)
 
 > **iPhone or no Android phone?** Use the web version: https://rubikg6.github.io/tempo-helmet-web/ (source and details in [`web/`](web/README.md)).
+>
+> **Fixed site camera (Tapo C220)?** [`camera/`](camera/README.md) watches the camera's RTSP stream on a laptop and saves a photo of every worker without a helmet.
 
 Point the phone camera at a construction site. The app finds every person in view and marks each one:
 

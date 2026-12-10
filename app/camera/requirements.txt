@@ -1,0 +1,4 @@
+ultralytics>=8.3
+opencv-python
+onvif-zeep
+lap>=0.5.12
