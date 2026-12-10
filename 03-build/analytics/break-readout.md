@@ -69,15 +69,15 @@ Every conversation is logged in `01-discovery/interview-logs/`, numbered on from
 
 ## 7. What changes
 
-**TEAM:** decide both lines. Suggested from the counts:
+Decided from the counts (LK):
 
 **Comes off the plan:** the Telegram bot this sprint (S2, S4): 0 owners reached the alert screen we already have, so a second channel cannot move the north star yet.
 
 **Goes on:** putting the plain link and one construction video into 3 owners' hands, with a call: link delivered to 0 field-week owners so far.
 
-Add to `DECISIONS.md` (once the team agrees):
+Added to `DECISIONS.md`:
 
-`Wk8 · Field-week read: predicted 3, real 0; widest drop at owner_opens_invite_link to system_detects_violation (37 to 1), actor: the system (one shared site blocked new alerts after one unresolved alert, fixed 1 Dec); Telegram bot comes off this sprint, link plus video to 3 owners goes on · evidence: 03-build/analytics/break-readout.md · owner: [initials]`
+`Wk8 · Field-week read: predicted 3, real 0; widest drop at owner_opens_invite_link to system_detects_violation (37 to 1), actor: the system (one shared site blocked new alerts after one unresolved alert, fixed 1 Dec); Telegram bot comes off this sprint, link plus video to 3 owners goes on · evidence: 03-build/analytics/break-readout.md · owner: LK`
 
 ## 8. Who is next
 

@@ -21,3 +21,5 @@ Wk7 · Gate demo runs on public construction videos instead of the C220 live str
 Wk8 · Gate passed: live at https://web-inky-five-8pqepadzuq.vercel.app, north star event owner_resolves_alert firing from production (GG's phone walk on mobile data, 30 Nov 23:24), PostHog 1 = database 1; closes the "Wk7 · Gate open at rung 0" line above · evidence: README links, 03-build/analytics/event-schema.md (Gate reconcile), 03-build/sprints/sprint-2.md (The gate) · owner: GG
 
 Wk8 · AI feature: the helmet detector flags workers without a helmet in site-camera frames for the owner, to move owner_resolves_alert per week; the owner checks the snapshot before acting on any alert · evidence: 03-build/evals/eval-set.md, 03-build/evals/prompt-v0.md, logs 01, 04, 07 · owner: GG
+
+Wk8 · Field-week read: predicted 3, real 0; widest drop at owner_opens_invite_link to system_detects_violation (37 to 1), actor: the system (one shared site blocked new alerts after one unresolved alert, fixed 1 Dec); Telegram bot comes off this sprint, link plus video to 3 owners goes on · evidence: 03-build/analytics/break-readout.md · owner: LK
