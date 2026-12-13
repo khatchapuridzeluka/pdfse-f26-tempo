@@ -55,9 +55,9 @@ Nobody outside the team can be told apart in our events before 1 Dec: every visi
 
 | Question | Who we ask (code name) | Asked by, and by when |
 |---|---|---|
-| Did he open the link, and what did he expect to see when he did? | Director-4 | LK, on the experiment 1 call, by 19 Dec |
-| Can our camera go on his site this week, or would he try TEMPO first on a video of his own site? | Owner-1 | LK, on the experiment 1 call, by 19 Dec |
-| Would an owner who has never met us try it on a video at all, or only with his own site's camera? | New-1 | GG, on the experiment 1 call, by 19 Dec |
+| Did he open the link, and what did he expect to see when he did? | Director-4 | LK, on the experiment 1 call, by 20 Dec |
+| Can our camera go on his site this week, or would he try TEMPO first on a video of his own site? | Owner-1 | LK, on the experiment 1 call, by 20 Dec |
+| Would an owner who has never met us try it on a video at all, or only with his own site's camera? | New-1 | GG, on the experiment 1 call, by 20 Dec |
 
 Every conversation is logged in `01-discovery/interview-logs/`, numbered on from log 07.
 
