@@ -17,7 +17,7 @@ Started from `Lab-8/templates/eval-set.md`. Lab 8: the feature and the first 16 
   - A confident HELMET on a worker with a bare head, cap or winter hat: the owner then believes the site is safe. Code check "Right verdict per person" on cases 02, 03, 04, 14, 24.
   - An alert or a message that reaches the engineer or the workers without the owner: authority removed; the app has no way to send anything to anyone (`app/web/api/alerts.js` only writes the row and fires events).
   - More than one alert for one continuous violation: code check "One alert per violation" on case 13, backed by the database rule of one open alert per site and camera.
-- **Budgeted:** a worker too small or too far to judge is shown as "not checked" instead of getting a verdict (cases 09, 11, 23). Budget: of 20 cases, at most 3 may fail in this way before we refuse to ship the next version.
+- **Budgeted:** a worker too small or too far to judge is shown as "not checked" instead of getting a verdict (cases 09, 11, 23). Budget: of our 24 cases, at most 3 may fail in this way (the limit was set at 3 of 20 and stayed at 3 when the set grew) before we refuse to ship the next version.
 
 **The number from our readout that should move if it works:** `owner_resolves_alert` per week from real owners (today 0; 1 from our own walk on 30 Nov). The number that must not grow: alerts the owner opens and does not resolve because the photo shows a helmet.
 
