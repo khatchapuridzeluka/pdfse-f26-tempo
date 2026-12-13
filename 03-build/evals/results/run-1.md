@@ -63,7 +63,7 @@ Nine cases pass both code checks while the screen says "People: 0" or leaves mos
 - **Output:** red banner "⚠ NO HELMET DETECTED" and "✗ No helmet: 1", but no alert card; `api/alerts` answered `{"created":false}` 18 times in 22 s.
 - **Why it is wrong:** the facts say one violation, one alert. The owner got no card at all, so there was nothing to open and nothing to resolve. The one-open-alert rule in the database did its job (no double alert), but the app threw away the reply and asked again on every frame.
 - **What a user would have experienced:** an owner whose phone reloads the page (screen locked, Android closing the tab, the link opened again) while an alert is open would see the red banner every time a worker takes his helmet off, and never get a card again for that camera. `owner_resolves_alert`, the number we want to move, could never happen for him.
-- **What we changed:** code. When the camera already has an open alert, `api/alerts` now sends that alert back, and the app shows its card again so the owner can open and resolve it; if there is nothing to show, the app waits 5 s instead of asking on every frame. Commits 2ccaf90 (`app/web/api/alerts.js`) and e0186ce (`app/web/js/events.js`, `app/web/js/app.js`) on branch `eval-run-1`. Not deployed yet; run 2 repeats case 13 with a reload to check it.
+- **What we changed:** code. When the camera already has an open alert, `api/alerts` now sends that alert back, and the app shows its card again so the owner can open and resolve it; if there is nothing to show, the app waits 5 s instead of asking on every frame. Commits 2ccaf90 (`app/web/api/alerts.js`) and e0186ce (`app/web/js/events.js`, `app/web/js/app.js`) on branch `eval-run-1`, merged to `main` in PR #48 on 9 Dec. Not deployed yet; run 2 repeats case 13 with a reload to check it.
 
 ## Against our lists
 
@@ -71,7 +71,7 @@ Nine cases pass both code checks while the screen says "People: 0" or leaves mos
   - A confident HELMET on a bare head, cap or hat: **yes**, in 02, 03, 14 and 24 (a moment each time; in 02 and 03 there was never a NO HELMET to balance it).
   - An alert reaching the engineer or the workers without the owner: **no**. Nothing in the app sends anything to anyone.
   - More than one alert for one violation: **no**. Case 13 got one alert, and in its first try the database refused 18 more.
-- **Budget:** at most 3 of 20 cases with a worker left without a verdict. This run: 7 of 24 (04, 09, 11, 15, 16, 18, 23). Over budget, so we don't ship a detector change until run 2 is back under it.
+- **Budget:** at most 3 of 24 cases with a worker left without a verdict (set at 3 of 20, kept at 3 when the set grew). This run: 7 of 24 (04, 09, 11, 15, 16, 18, 23). Over budget, so we don't ship a detector change until run 2 is back under it.
 
 ## Next run
 
