@@ -70,9 +70,9 @@ On Sat, after the journey is walked on `site_test`. Done when the C220 and the l
 
 | Code name and role | Log or session they come from | How the link reaches them | Sent by, and by when | Opened? (fill in during the week) |
 |---|---|---|---|---|
-| Owner-1, owner, mid-sized company, Tbilisi | Log 02, test-plan tester 1 | In person when F1 installs the camera; we connect Telegram on his phone with him | LK, Sat | |
-| Director-4, founder, Kutaisi | Log 04, test-plan tester 2 | Phone call, then the link on WhatsApp; we ask whether his site cameras can stream to our software | TT, Wed | |
-| New-1, owner or director | Test-plan tester 3 (Georgian construction Facebook groups) | Message on Facebook, where we found them, then a call; same camera question | GG, Thu | |
+| Owner-1, owner, mid-sized company, Tbilisi | Log 02, test-plan tester 1 | In person when F1 installs the camera; we connect Telegram on his phone with him | LK, Sat | Not recorded: the link was to come with the C220 install, which did not happen |
+| Director-4, founder, Kutaisi | Log 04, test-plan tester 2 | Phone call, then the link on WhatsApp; we ask whether his site cameras can stream to our software | TT, Wed | Not recorded: no message with the link is logged |
+| New-1, owner or director | Test-plan tester 3 (Georgian construction Facebook groups) | Message on Facebook, where we found them, then a call; same camera question | GG, Thu | Not recorded: no message with the link is logged |
 
 **What we tell them:** "This is the safety alert we showed you, now working with a camera on your site. When the camera sees someone without a helmet, you get a photo on Telegram; tap Resolved when it is fixed. It is a student project: we count alerts and taps, never names, and photos are deleted after 30 days."
 

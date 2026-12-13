@@ -2,7 +2,7 @@
 
 Started from `Lab-8/templates/break-readout.md`. Counts, never percentages. Counted on 1 Dec, 20:30 Tbilisi, in PostHog (US project, internal filter on) and in the Neon SQL editor (`alerts` table). Times are Tbilisi (UTC+4).
 
-**Our state:** B: live, nobody came. The gate passed on 30 Nov (GG's phone walk, `03-build/sprints/sprint-2.md`), but no field-week owner reached an alert: Owner-1's camera was not installed (mid-week line in `sprint-2.md`), and from 27 Nov 14:03 until the fix on 1 Dec the plain live link could not raise an alert for anyone (section 3). **TEAM:** confirm whether the link reached Director-4 and New-1, and fill the "Opened?" column in `sprint-2.md`.
+**Our state:** B: live, nobody came. The gate passed on 30 Nov (GG's phone walk, `03-build/sprints/sprint-2.md`), but no field-week owner reached an alert: Owner-1's camera was not installed (mid-week line in `sprint-2.md`), and from 27 Nov 14:03 until the fix on 1 Dec the plain live link could not raise an alert for anyone (section 3). No message to Director-4 or New-1 is recorded either: the "Opened?" column in `sprint-2.md` is empty, so we count the link as delivered to 0 owners.
 
 ## 1. Is it real?
 
@@ -46,8 +46,8 @@ Nobody outside the team can be told apart in our events before 1 Dec: every visi
 |---|---|---|---|
 | Visitors to the plain link (unknown; 25 opens from data-centre cities in the US, Australia, Estonia, the UK and South America, likely link previews; 12 from Georgia, which we cannot tell apart from our own) | The start screen | Opened the page | Got an alert: after 27 Nov 14:03 none was possible |
 | Owner-1, owner, Tbilisi | Nothing: the C220 was not installed (F1 did not happen) | | Received the link |
-| Director-4, founder, Kutaisi | **TEAM (TT):** was the link sent? | | |
-| New-1, owner or director | **TEAM (GG):** was the link sent? | | |
+| Director-4, founder, Kutaisi | Nothing recorded: no message with the link is logged | Nothing we can see in our events | Got the link. He gets a personal link on the experiment 1 call (14 to 20 Dec) |
+| New-1, owner or director | Nothing recorded: no message with the link is logged | Nothing we can see in our events | Got the link. He gets a personal link on the experiment 1 call (14 to 20 Dec) |
 
 **One timing or count that sizes the drop, and the query or insight it came from:** 35 of the 37 plain-link opens came after the alert that blocked the site (27 Nov 14:03), 10 of them from Georgia; 0 new alerts were created on the plain link after it. PostHog SQL: `select countIf(timestamp > toDateTime('2026-11-27 10:03:36')) as after_block, countIf(timestamp > toDateTime('2026-11-27 10:03:36') and properties.$geoip_country_code = 'GE') as after_block_ge, count() as total from events where event = 'owner_opens_invite_link' and properties.site_id = 'site_demo' and properties.$host = 'web-inky-five-8pqepadzuq.vercel.app'` returned 35, 10, 37. Fixed on 1 Dec: each phone now gets its own random codes (`app/web/js/events.js` on `main`, live since 1 Dec).
 
@@ -81,14 +81,14 @@ Added to `DECISIONS.md`:
 
 ## 8. Who is next
 
-**Our field table as a funnel:** asked 3 · link delivered 0 recorded in `sprint-2.md` · opened 0 · did the first step 0 · reached the north star 0. **TEAM:** correct the "link delivered" count if a link was sent.
+**Our field table as a funnel:** asked 3 · link delivered 0 recorded in `sprint-2.md` · opened 0 · did the first step 0 · reached the north star 0. We count only what is recorded.
 
 | Next person (code name, role) | Channel, and our evidence for it | Sent by | Sent in the lab? |
 |---|---|---|---|
-| Director-4, founder, Kutaisi | Phone call, then the link on WhatsApp: we reached him by phone for log 04 | LK (was TT; moved in issue #47) | **TEAM** |
-| Owner-1, owner, Tbilisi | In person: log 02 and test-plan session 1 were face to face | LK | **TEAM** |
-| New-1, owner or director | Facebook message, where we found him (Georgian construction groups, test plan) | GG | **TEAM** |
+| Director-4, founder, Kutaisi | Phone call, then the link on WhatsApp: we reached him by phone for log 04 | LK (was TT; moved in issue #47) | No: no message is recorded from the lab. The link goes out on the experiment 1 call, 14 to 20 Dec |
+| Owner-1, owner, Tbilisi | In person: log 02 and test-plan session 1 were face to face | LK | No: same, on the experiment 1 call |
+| New-1, owner or director | Facebook message, where we found him (Georgian construction groups, test plan) | GG | No: same, on the experiment 1 call |
 
-**The exact message we sent:** **TEAM:** write it in your own words; it must have who sent you, one true fact from the field week, and one ask with a day in it. A true fact we can use: "On our test walk, the helmet alert reached the phone, was opened and was marked fixed within 11 seconds." Do not promise Telegram or say photos are deleted after 30 days: the alert shows on screen only, and the snapshot never leaves the phone.
+**The exact message we sent:** none is recorded from the lab. The message that goes with each personal link on the experiment 1 call, written in Georgian on WhatsApp right after the call: "We are the KIU student team you talked with about helmet fines this autumn. On our test, the helmet alert reached the phone, was opened and was marked fixed within 11 seconds. Here is your own link and a short site video: could you try it once, open the alert and tap Resolved, by Friday 18 Dec?" Whoever sends it pastes the exact text here if it changes. Do not promise Telegram or say photos are deleted after 30 days: the alert shows on screen only, and the snapshot never leaves the phone.
 
 **Target before Lab 10:** 3 new people holding a working link.
