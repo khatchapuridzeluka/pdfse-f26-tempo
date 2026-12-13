@@ -49,15 +49,15 @@ Nobody outside the team can be told apart in our events before 1 Dec: every visi
 | Director-4, founder, Kutaisi | **TEAM (TT):** was the link sent? | | |
 | New-1, owner or director | **TEAM (GG):** was the link sent? | | |
 
-**One timing or count that sizes the drop, and the query or insight it came from:** 35 of the 37 plain-link opens came after the alert that blocked the site (27 Nov 14:03), 10 of them from Georgia; 0 new alerts were created on the plain link after it. PostHog SQL: `select countIf(timestamp > toDateTime('2026-11-27 10:03:36')) as after_block, countIf(timestamp > toDateTime('2026-11-27 10:03:36') and properties.$geoip_country_code = 'GE') as after_block_ge, count() as total from events where event = 'owner_opens_invite_link' and properties.site_id = 'site_demo' and properties.$host = 'web-inky-five-8pqepadzuq.vercel.app'` returned 35, 10, 37. Fixed on 1 Dec: each phone now gets its own random codes (branch `fix-per-device-ids`).
+**One timing or count that sizes the drop, and the query or insight it came from:** 35 of the 37 plain-link opens came after the alert that blocked the site (27 Nov 14:03), 10 of them from Georgia; 0 new alerts were created on the plain link after it. PostHog SQL: `select countIf(timestamp > toDateTime('2026-11-27 10:03:36')) as after_block, countIf(timestamp > toDateTime('2026-11-27 10:03:36') and properties.$geoip_country_code = 'GE') as after_block_ge, count() as total from events where event = 'owner_opens_invite_link' and properties.site_id = 'site_demo' and properties.$host = 'web-inky-five-8pqepadzuq.vercel.app'` returned 35, 10, 37. Fixed on 1 Dec: each phone now gets its own random codes (`app/web/js/events.js` on `main`, live since 1 Dec).
 
 ## 5. What the data refuses to say
 
 | Question | Who we ask (code name) | Asked by, and by when |
 |---|---|---|
-| Did he open the link, and what did he expect to see when he did? | Director-4 | TT, **TEAM:** day |
-| Can our camera go on his site this week, or would he try TEMPO first on a video of his own site? | Owner-1 | LK, **TEAM:** day |
-| Would an owner who has never met us try it on a video at all, or only with his own site's camera? | New-1 | GG, **TEAM:** day |
+| Did he open the link, and what did he expect to see when he did? | Director-4 | LK, on the experiment 1 call, by 19 Dec |
+| Can our camera go on his site this week, or would he try TEMPO first on a video of his own site? | Owner-1 | LK, on the experiment 1 call, by 19 Dec |
+| Would an owner who has never met us try it on a video at all, or only with his own site's camera? | New-1 | GG, on the experiment 1 call, by 19 Dec |
 
 Every conversation is logged in `01-discovery/interview-logs/`, numbered on from log 07.
 
@@ -73,7 +73,7 @@ Decided from the counts (LK):
 
 **Comes off the plan:** the Telegram bot this sprint (S2, S4): 0 owners reached the alert screen we already have, so a second channel cannot move the north star yet.
 
-**Goes on:** putting the plain link and one construction video into 3 owners' hands, with a call: link delivered to 0 field-week owners so far.
+**Goes on:** putting the plain link and one construction video into 3 owners' hands, with a call: link delivered to 0 field-week owners so far. This is experiment 1: `03-build/experiments/experiment-1.md`.
 
 Added to `DECISIONS.md`:
 
@@ -85,7 +85,7 @@ Added to `DECISIONS.md`:
 
 | Next person (code name, role) | Channel, and our evidence for it | Sent by | Sent in the lab? |
 |---|---|---|---|
-| Director-4, founder, Kutaisi | Phone call, then the link on WhatsApp: we reached him by phone for log 04 | TT | **TEAM** |
+| Director-4, founder, Kutaisi | Phone call, then the link on WhatsApp: we reached him by phone for log 04 | LK (was TT; moved in issue #47) | **TEAM** |
 | Owner-1, owner, Tbilisi | In person: log 02 and test-plan session 1 were face to face | LK | **TEAM** |
 | New-1, owner or director | Facebook message, where we found him (Georgian construction groups, test plan) | GG | **TEAM** |
 
