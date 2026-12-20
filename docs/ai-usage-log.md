@@ -18,3 +18,5 @@ Wk8 · TT · Claude Opus 5.5 · helped me draft the field-week readout (break-re
 Wk10 · TT · Claude Opus 5.5 · checked main against the Milestone 2 rubric, drafted experiment-1.md, and updated the privacy notice, SLO sheet, readout, eval budget and README to match the merged code and eval run 1 · TT went through everything that has been done and made edits according to team's needs
 
 Wk11 · GG · Claude Opus 5.5 · drafted moat-statement.md and launch-video.md (sections 1 to 10) from our logs, eval results and the public dashboard, and checked each evidence path and the dashboard count on 20 Dec · GG chose the hanging-helmet hook; still open: time the script aloud, get the 13 Dec user's code name from TT, and have LK attack claim 1
+
+Wk10 · TT · Claude Opus 5.5 · Analyzed what had to be done, drafted unit-economics.md, the 12-month model and pricing-test.md from our logs, readout and dashboard · the team had not recorded gut numbers or hours, so we marked those as not recorded and as a guess rather than inventing them; TT checked every number against the sheet and chose which owners to ask
