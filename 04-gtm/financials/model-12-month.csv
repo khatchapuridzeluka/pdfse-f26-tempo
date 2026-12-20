@@ -1,0 +1,34 @@
+12-month model: TEMPO (one customer = one owner paying for one site),,,,,,,,,,,,,
+"Fill in the yellow cells only. Everything else is a formula. Label every input: observed, decided or guessed.",,,,,,,,,,,,,
+Input,Value,Label,"If observed: how many, and when. If guessed: why this number",Worst value you could plausibly see,LTV to CAC if only this changes,,,,,,,,
+REACH: new people reached each month,3,decided,The owners we can call and stay on the line with in one week of experiment 1. We have not shown we can repeat it every month,,,,,,,,,,
+"Cost to reach one person, GEL (hours x your hourly rate, plus cash, divided by people reached)",150,guessed,"6 hours x 20 GEL, plus 30 GEL travel: find and message 1 h, call and first tap 1 h, meeting at his site 3 h, follow-ups 1 h. Our real hours are not added up yet",300,1.04,,,,,,,,
+ACTIVATE: share of people reached who become active,0.5,guessed,1 of 1 outside person with a working link resolved an alert (13 Dec). One person is not a rate. Experiment 1 gives the first real count on 20 Dec,0.25,1.04,,,,,,,,
+PAY: share of active users who pay,0.25,guessed,Nobody has been asked to pay. 1 in 4 is a hope,0.1,0.83,,,,,,,,
+"PRICE: what one paying customer pays per month, GEL",300,decided,"Per site per month. No owner has heard it yet. One day of delay penalty is up to 5,000 GEL (log 04)",,,,,,,,,,
+"Cost to serve one paying customer per month, GEL",50,guessed,"2 hours of our time a month x 20 GEL, plus 10 GEL for mobile internet. Hosting is on free plans. Leaves out the camera and the laptop on site",150,1.25,,,,,,,,
+LEAVE: share of paying customers who leave each month,0.1,guessed,"10 months, our guess for how long one site needs it. Nobody has paid for even one month",0.33,0.63,,,,,,,,
+One customer,,,,,,,,,,,,,
+"Margin per customer per month, GEL (price minus cost to serve)",250,,,,,,,,,,,,
+Average months a customer stays (1 divided by LEAVE),10,,,,,,,,,,,,
+"Lifetime value, GEL (margin x months)",2500,,,,,,,,,,,,
+"Cost to get one paying customer, GEL (CAC)",1200,,,,,,,,,,,,
+LTV to CAC,2.08,,,,,,,,,,,,
+Payback: months until a customer repays what they cost,4.8,,,,,,,,,,,,
+Kill assumption,,,,,,,,,,,,,
+The business fails if:,"Owners stop paying once the labor inspector has been, after about three months (the LEAVE row at 33 percent a month, not 10).",,,,,,,,,,,,
+We will know by:,"First sign: 25 Dec, how many of five owners name a site and a payment date (04-gtm/pricing-test.md). Real answer: whether the first paying owner makes his fourth monthly payment (1 May 2027 if he starts on 1 February).",,,,,,,,,,,,
+Who finds out (initials):,LK,,,,,,,,,,,,
+Month,1,2,3,4,5,6,7,8,9,10,11,12,Year
+REACH: people reached,3,3,3,3,3,3,3,3,3,3,3,3,36
+ACTIVATE: new active users,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,18
+PAY: new paying customers,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,4.5
+Paying customers at the start of the month,0,0.38,0.71,1.02,1.29,1.54,1.76,1.96,2.14,2.3,2.44,2.57,
+LEAVE: customers who leave,0,0.04,0.07,0.1,0.13,0.15,0.18,0.2,0.21,0.23,0.24,0.26,1.81
+Paying customers at the end of the month,0.38,0.71,1.02,1.29,1.54,1.76,1.96,2.14,2.3,2.44,2.57,2.69,
+"PRICE: revenue, GEL",112.5,213.75,304.87,386.89,460.7,527.13,586.92,640.72,689.15,732.74,771.96,807.27,6234.6
+"Cost to serve, GEL",18.75,35.62,50.81,64.48,76.78,87.85,97.82,106.79,114.86,122.12,128.66,134.54,1039.1
+"Spent on reaching people, GEL",450,450,450,450,450,450,450,450,450,450,450,450,5400
+"Net for the month, GEL",-356.25,-271.88,-195.94,-127.59,-66.08,-10.73,39.1,83.94,124.29,160.61,193.3,222.72,-204.5
+"Running total, GEL",-356.25,-628.12,-824.06,-951.66,-1017.74,-1028.47,-989.37,-905.43,-781.14,-620.53,-427.22,-204.5,
+"Reading it: the Running total row is cash plus your own hours at the rate you chose. If it never turns upward, find the input that would change that.",,,,,,,,,,,,,
