@@ -33,7 +33,7 @@ Chosen hook, and why this one: number 1. It is the problem in one picture with n
 | Seconds | Beat | What we see | Words on screen (captions) | Sound |
 |---|---|---|---|---|
 | 0 to 3 | Hook | A white hard hat on a nail, sharp. Behind it, blurred, a man working with a bare head. | "The helmet is on site." | Site noise: a grinder far away, a hammer. No music. |
-| 3 to 12 | The person, and what it costs | An owner's hands holding a phone in a car, then the phone ringing out with no answer. A wall calendar with one day circled. | "The owner runs three sites." / "The safety specialist comes every 4 days." / "The inspector comes when he wants." | The ringing phone. Music comes in, low. |
+| 3 to 12 | The person, and what it costs | An owner's hands holding a phone in a car, then the phone ringing out with no answer. A wall calendar with one day circled. | "The owner can't be on every site." / "The safety specialist isn't there most days." / "The inspector comes when he wants." | The ringing phone. Music comes in, low. |
 | 12 to 30 | The moment | A phone screen: the TEMPO page with a video playing. A red box appears around a worker without a helmet. The "No helmet" card slides up. A thumb taps Open, then Resolved. | "A camera sees a bare head." / "His phone shows it at once." / "He calls the foreman. Done." | One soft tick when the card appears. |
 | 30 to 40 | The result | Back to the nail. A hand takes the helmet off the nail. The nail is empty. | "Before the inspector sees it." | Music lifts a little. |
 | 40 to 45 | Name | "TEMPO" on a plain background, then "Message us for your link". | "TEMPO. A helmet alarm for your sites." | Music ends on the name. |
@@ -59,9 +59,9 @@ No AI-generated shot. We can film all of it.
 
 | Day | Shots | Location | Who films | Who appears | What to bring | If it fails |
 |---|---|---|---|---|---|---|
-| Sat 27 Dec | 1, 3, 5 | A garage or yard wall in Tbilisi | GG | LK or TT, back and hands only | A white hard hat, a nail and a hammer, a wall calendar, a marker | Bad light or rain: film the same shots indoors against a plain wall on Sun 28 Dec |
-| Sat 27 Dec | 2 | A parked car | GG | LK or TT, hands only | A second phone to make the call ring | Film it at home on a sofa, hands only |
-| Sun 28 Dec | 4 | GG's phone | GG | Nobody | The video saved on the phone; resolve any open `site_test` alert first; open the page once before, since the first load downloads about 40 MB | Record again; it takes two minutes |
+| Sat 26 Dec | 1, 3, 5 | A garage or yard wall in Tbilisi | GG | LK or TT, back and hands only | A white hard hat, a nail and a hammer, a wall calendar, a marker | Bad light or rain: film the same shots indoors against a plain wall on Sun 27 Dec |
+| Sat 26 Dec | 2 | A parked car | GG | LK or TT, hands only | A second phone to make the call ring | Film it at home on a sofa, hands only |
+| Sun 27 Dec | 4 | GG's phone | GG | Nobody | The video saved on the phone; resolve any open `site_test` alert first; open the page once before, since the first load downloads about 40 MB | Record again; it takes two minutes |
 
 ## 7. Tools and cost
 
@@ -77,7 +77,7 @@ Total for the video: 0 GEL.
 
 ## 8. Consent and honesty
 
-- [ ] Every real person who appears has agreed in writing. Where the message is kept (not in the repo): the team chat. Only teammates appear, hands and backs, and they agree in the chat before 27 Dec.
+- [ ] Every real person who appears has agreed in writing. Where the message is kept (not in the repo): the team chat. Only teammates appear, hands and backs, and they agree in the chat before 26 Dec.
 - [ ] Anything acted out is a re-enactment, and is never presented as a customer. Shots 1, 2 and 5 are teammates. No caption says they are an owner or a worker of a real company.
 - [x] Every number shown is on our dashboard. The script shows no numbers.
 - [ ] No names, phone numbers or addresses are visible in any frame. Checked on the rough cut: the phone in shot 2 must not show a contact name.
@@ -97,6 +97,6 @@ The question, sound off: "What does it do?"
 | Step | Owner | Done by |
 |---|---|---|
 | Script and shot list final | GG | Lab 12 |
-| Filming finished | GG | Sun 28 Dec |
+| Filming finished | GG | Sun 27 Dec |
 | Rough cut, tested on two strangers | GG | Week 13 |
 | Final cut, captions, link in README | GG | Week 15, with the final project |
