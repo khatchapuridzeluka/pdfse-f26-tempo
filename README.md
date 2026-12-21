@@ -19,7 +19,7 @@ Owners of mid-sized construction companies pay fines and delay penalties for sim
 | Live product | https://web-inky-five-8pqepadzuq.vercel.app (no site nearby: tap "Use a video instead" and pick a construction video; https://www.pexels.com/video/39665107/ raised an alert in our eval run 1, case 13) |
 | Analytics dashboard (PostHog) | "TEMPO gate: helmet alerts" (public, no login): https://us.posthog.com/shared/uFGA98hXY08eXHOIcVl8xvlyCZyo3g |
 | 12-month model |https://docs.google.com/spreadsheets/d/15P0uPJZMmYjkCxWPjR_vJSqYFHFjAKjnbb31uQLAcjk/edit?usp=sharing  (CSV: `04-gtm/financials/model-12-month.csv`) |
-| Pitch deck | coming Week 13 |
+| Pitch deck | https://docs.google.com/presentation/d/18K7gBigshlOqjVM7US6Mfn_TZmaV7rq1u0F3WGxXCWo/edit?usp=sharing (PDF: `05-fundraising/pitch-deck-v1.pdf`) |
 | One-pager | coming Week 15 |
 
 See DECISIONS.md for every product decision and the evidence behind it.
