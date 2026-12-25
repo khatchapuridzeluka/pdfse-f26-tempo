@@ -56,3 +56,13 @@ Label: hypothesis. The cost of leaving is real in Director-4's story, but today 
 ## The question a judge will ask
 
 "Why won't a bigger company copy this?" They could copy the app in a week, because it runs on public models. Our only real edge today is claim 1: people in Georgian construction open doors for us one to the next (4 of 7 interviewees gave or offered a next person), and we have to turn those doors into owners who use it before anyone else walks through them.
+
+## LK's attack on claim 1 (22 Dec)
+
+GG asked for this. Three ways claim 1 is weaker than it reads, and what would answer each.
+
+1. **The one door that opened was inside one company.** Owner-1 gave us his own safety specialist (log 03). That is an owner sending us to his own employee, not one owner passing us to another owner. Nobody has yet sent us to a person who could buy TEMPO. *What would answer it:* Director-4's introduction to his friend in construction (log 04) becoming an interview with another owner.
+2. **Offers at the end of an interview are cheap.** Saying "you can talk to my supervisor" costs the interviewee nothing; 3 of the 4 doors are offers nobody has used. Counting offers makes the claim look four times bigger than what happened. *What would answer it:* count only introductions that turned into a conversation, with the date, and say "1 of 4" until that number grows.
+3. **Some first contacts came through our own networks.** The outreach list in `00-foundation/icp.md` includes LK's father and a company from his network. If the doors open because of who we know, any team with the same family ties gets the same doors, so it is not an edge that belongs to TEMPO. *What would answer it:* an introduction that starts from someone with no tie to any of us, which we can check against the outreach list.
+
+Verdict: keep claim 1 in its narrow form (people open doors for interviews, 1 of 4 used), and don't let the deck say more. It stays the weakest of the three until a second owner reaches us through another owner. Owner: LK, test: walk Director-4's and the engineer's offers, by the end of January.
